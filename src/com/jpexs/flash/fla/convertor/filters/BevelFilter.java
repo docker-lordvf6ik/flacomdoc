@@ -113,7 +113,7 @@ public class BevelFilter implements FilterInterface {
     @Override
     public void write(FlaCs4Writer os) throws IOException {
         os.write(new byte[]{
-            (byte) 0x00, (byte) 0x03, (byte) 0x03,
+            (byte) 0x03, (byte) 0x03,
             (byte) 0x04, (byte) 0x01,
             (byte) (enabled ? 1 : 0), (byte) 0x00, (byte) 0x00, (byte) 0x00,
             (byte) shadowColor.getRed(), (byte) shadowColor.getGreen(), (byte) shadowColor.getBlue(), (byte) shadowColor.getAlpha(),});
@@ -130,8 +130,7 @@ public class BevelFilter implements FilterInterface {
             (byte) (strengthPercent & 0xFF), (byte) ((strengthPercent >> 8) & 0xFF), (byte) 0x00, (byte) 0x00,
             (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00,
             (byte) highlightColor.getRed(), (byte) highlightColor.getGreen(), (byte) highlightColor.getBlue(), (byte) highlightColor.getAlpha(),
-            (byte) (type == TYPE_FULL ? 1 : 0),
-            (byte) 0x00, (byte) 0x00
+            (byte) (type == TYPE_FULL ? 1 : 0), (byte) 0x00, (byte) 0x00, (byte) 0x00
         });
     }
 
