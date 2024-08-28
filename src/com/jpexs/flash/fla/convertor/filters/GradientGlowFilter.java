@@ -39,7 +39,6 @@ public class GradientGlowFilter implements FilterInterface {
     private int type = TYPE_OUTER;
     private List<GradientEntry> gradientEntries = new ArrayList<>();
     private boolean enabled = true;
-    
 
     public static final int TYPE_INNER = 1;
     public static final int TYPE_OUTER = 2;
@@ -104,9 +103,6 @@ public class GradientGlowFilter implements FilterInterface {
     public boolean isEnabled() {
         return enabled;
     }
-    
-    
-    
 
     public List<GradientEntry> getGradientEntries() {
         return gradientEntries;
@@ -114,35 +110,35 @@ public class GradientGlowFilter implements FilterInterface {
 
     @Override
     public void write(FlaCs4Writer os) throws IOException {
-        
+
         int strengthPercent = (int) Math.round(strength * 100);
-        
+
         os.write(new byte[]{
-            (byte) 0x04, (byte) 0x01, 
             (byte) 0x04, (byte) 0x01,
-            (byte) (enabled ? 1 : 0), (byte) 0x00, (byte) 0x00, (byte) 0x00, 
-            (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0xFF, });
-        
+            (byte) 0x04, (byte) 0x01,
+            (byte) (enabled ? 1 : 0), (byte) 0x00, (byte) 0x00, (byte) 0x00,
+            (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0xFF,});
+
         os.writeFloat(distance);
         os.writeFloat(blurX);
         os.writeFloat(blurY);
         os.writeFloat((float) (angle * Math.PI / 180));
-        
-        os.write(new byte[]{            
+
+        os.write(new byte[]{
             (byte) (type == TYPE_INNER ? 1 : 0), (byte) 0x00, (byte) 0x00, (byte) 0x00,
-            (byte) (knockout ? 1 : 0), (byte) 0x00, (byte) 0x00, (byte) 0x00, 
-            (byte) quality, (byte) 0x00, (byte) 0x00, (byte) 0x00, 
+            (byte) (knockout ? 1 : 0), (byte) 0x00, (byte) 0x00, (byte) 0x00,
+            (byte) quality, (byte) 0x00, (byte) 0x00, (byte) 0x00,
             (byte) (strengthPercent & 0xFF), (byte) ((strengthPercent >> 8) & 0xFF), (byte) 0x00, (byte) 0x00,
             (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00,
             (byte) gradientEntries.size(), (byte) 0x00, (byte) 0x00, (byte) 0x00,
             (byte) 0x00, (byte) 0x00, (byte) 0x00, (byte) 0x00,
             (byte) (type == TYPE_FULL ? 1 : 0), (byte) 0x00, (byte) 0x00, (byte) 0x00,});
-        
+
         for (GradientEntry entry : gradientEntries) {
-            os.write(new byte[] {
+            os.write(new byte[]{
                 (byte) (Math.round(entry.getRatio() * 255)), (byte) 0x00, (byte) 0x00, (byte) 0x00,
                 (byte) entry.getColor().getRed(), (byte) entry.getColor().getGreen(), (byte) entry.getColor().getBlue(), (byte) entry.getColor().getAlpha()
             });
-        }        
+        }
     }
 }
