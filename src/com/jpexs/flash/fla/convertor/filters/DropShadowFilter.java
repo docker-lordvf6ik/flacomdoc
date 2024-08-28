@@ -30,7 +30,7 @@ public class DropShadowFilter implements FilterInterface {
 
     private float blurX = 5;
     private float blurY = 5;
-    private double strength = 1;
+    private float strength = 1;
     private int quality = 1; //1 = low, 2 = medium, 3 = high
     private float angle = 45;
     private float distance = 5;
@@ -46,7 +46,7 @@ public class DropShadowFilter implements FilterInterface {
     public DropShadowFilter(
             float blurX,
             float blurY,
-            double strength,
+            float strength,
             int quality,
             float angle,
             float distance,
@@ -77,7 +77,7 @@ public class DropShadowFilter implements FilterInterface {
         return blurY;
     }
 
-    public double getStrength() {
+    public float getStrength() {
         return strength;
     }
 
@@ -116,7 +116,8 @@ public class DropShadowFilter implements FilterInterface {
     @Override
     public void write(FlaCs4Writer os) throws IOException {
         os.write(new byte[]{
-            (byte) 0x00, (byte) 0x00, (byte) 0x04, (byte) 0x01,
+            (byte) 0x00, (byte) 0x00, 
+            (byte) 0x04, (byte) 0x01,
             (byte) (enabled ? 1 : 0), (byte) 0x00, (byte) 0x00, (byte) 0x00,
             (byte) color.getRed(), (byte) color.getGreen(), (byte) color.getBlue(), (byte) color.getAlpha(),});
 
@@ -128,18 +129,14 @@ public class DropShadowFilter implements FilterInterface {
         os.writeFloat((float) (angle * Math.PI / 180));
 
         os.write(new byte[]{
-            (byte) (inner ? 1 : 0),
-            (byte) 0x00, (byte) 0x00, (byte) 0x00,
-            (byte) (knockout ? 1 : 0),
-            (byte) 0x00, (byte) 0x00, (byte) 0x00,
+            (byte) (inner ? 1 : 0), (byte) 0x00, (byte) 0x00, (byte) 0x00,
+            (byte) (knockout ? 1 : 0), (byte) 0x00, (byte) 0x00, (byte) 0x00,
             (byte) quality, (byte) 0x00, (byte) 0x00, (byte) 0x00,});
 
         int strengthPercent = (int) Math.round(strength * 100);
-        os.write(strengthPercent & 0xFF);
-        os.write((strengthPercent >> 8) & 0xFF);
-
+        
         os.write(new byte[]{
-            (byte) 0x00, (byte) 0x00,
+            (byte) (strengthPercent & 0xFF),(byte) ((strengthPercent >> 8) & 0xFF), (byte) 0x00, (byte) 0x00,
             (byte) (hideObject ? 1 : 0),
             (byte) 0x00, (byte) 0x00
         });
