@@ -111,8 +111,8 @@ public class GlowFilter implements FilterInterface {
             (byte) (knockout ? 1 : 0), (byte) 0x00, (byte) 0x00, (byte) 0x00,
             (byte) quality, (byte) 0x00, (byte) 0x00, (byte) 0x00,
             (byte) (strengthPercent & 0xFF), (byte) ((strengthPercent >> 8) & 0xFF), (byte) 0x00, (byte) 0x00,
-            (byte) 0x00, (byte) 0x00, (byte) 0x00
-
+            (byte) 0x00, (byte) 0x00,
+            (byte) 0x00
         });
     }
 
